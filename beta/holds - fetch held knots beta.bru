@@ -1,0 +1,33 @@
+meta {
+  name: holds - fetch held knots beta
+  type: http
+  seq: 44
+}
+
+post {
+  url: {{base_url}}/v3/holds/knots
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "holds": [
+  //     {
+  //       id: "hold_01jv2z1pexenbsvjv2ngea65mt"
+  //     },
+      {
+        "type": "fraud",
+        "token": "account_take_over"
+      }
+    ],
+    "filters": {
+      "availability": "available",
+      "current": "current"
+    },
+    "owner": {
+      "type": "test_owner",
+      "id": "test_money_owner"
+    }
+  }
+}
