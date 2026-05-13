@@ -1,0 +1,27 @@
+meta {
+  name: transfers - fetch by id
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{base_url}}/v3/transfers
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "transferIds": [
+      "transfer_01krhdhay6e03b2a3a3e8h2jqf"
+    ],
+    "sourceOwner": {
+      "type": "test_owner",
+      "id": "test_money_owner"
+    },
+    "destinationOwner": {
+      "type": "test_owner",
+      "id": "destination_owner"
+    }
+  }
+}
