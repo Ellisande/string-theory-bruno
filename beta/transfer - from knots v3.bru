@@ -1,0 +1,51 @@
+meta {
+  name: transfer - from knots v3
+  type: http
+  seq: 17
+}
+
+post {
+  url: {{base_url}}/v3/transfer/knots
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "source": {
+      "knotIds": [
+        "knot_01krhdgw5ge03b2a0561h0fqnq"
+      ],
+      "owner": {
+        "type": "test_owner",
+        "id": "test_money_owner"
+      }
+    },
+    "destination": {
+      "owner": {
+        "type": "test_owner",
+        "id": "destination_owner"
+      },
+      "tags": {
+        // "sample": "tag"
+      },
+      "groupsToAdd": [
+        // {
+        //     "type": "allocate",
+        //     "token": "{{$guid}}"
+        // }
+      ]
+    },
+    "actor": {
+      "type": "test_user",
+      "id": "bruno_api_test"
+    },
+    "actionData": {
+      // "sample": "actionData"
+    },
+    "idempotencyKey": {
+      "type": "test",
+      "token": "{{$guid}}"
+    }
+  }
+}
